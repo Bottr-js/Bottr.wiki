@@ -1,4 +1,4 @@
-It should only take three simple steps to get up and running with BotKit.js:
+It should only take three simple steps to get up and running with BotKit.js.
 
 Install Node & NPM using Homebrew
 ```
