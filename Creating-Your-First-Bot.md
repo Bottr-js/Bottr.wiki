@@ -44,7 +44,7 @@ Since all our bot will be doing is repeating the user, we can implement a basic 
 
 ```
 var config = {
-  client: new BotKit.CLIClient()
+  ...
   router: function(bot, request, callback) {
 
       var action = {
@@ -65,3 +65,56 @@ We tell the bot to dispatch this action (using the dispatcher) and we trigger th
 
 ## Dispatcher
 
+The dispatcher like it's name is in charge of dispatching or handling actions that the router has decided the bot needs to perform.
+
+You can implement as many actions as you like but you should at least implement the "speak" action as it is part of the standard set of actions triggered by the built in Routers of BotKit.js.
+
+For this example we will implement this speak action so that the bot can send back the repeated text to the user. This would look something like this.
+
+```
+var config = {
+  ...
+  dispatch: function(action) {
+      this.client.speak(action.message)
+      return action.request.context
+  }
+};
+```
+
+Here we tell the client to speak the message provided to us in the action and then we return a context back to the bot (again ignore this for now).
+
+And thats it.
+
+## Testing it out
+
+If you followed this guide correctly your `index.js` should now look like this:
+
+```
+var BotKit = require('./lib/botkit');
+
+var config = {
+  client: new BotKit.CLIClient(),
+  router: function(bot, request, callback) {
+
+      var action = {
+        "type": "speak",
+        "request": request,
+        "message": request.message
+      }
+
+      var newContext = bot.dispatch(action)
+      callback(newContext)
+  },
+  dispatch: function(action) {
+      this.client.speak(action.message)
+      return action.request.context
+  }
+};
+
+var bot = new BotKit.Bot(config);
+bot.start();
+```
+
+If you now run `node .` you should get a REPL prompt which when you type in a message and hit enter, you should get it repeated back to you by the bot.
+
+Next: Deploying our bot
