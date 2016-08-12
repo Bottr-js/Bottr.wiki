@@ -11,7 +11,8 @@ This will load the BotKit.js library into the global variable `BotKit`. Now we'v
 To do that we need to add these lines to the file:
 
 ```
-var bot = new BotKit.Bot({});
+var config = {};
+var bot = new BotKit.Bot(config);
 bot.start();
 ```
 
@@ -20,6 +21,20 @@ Now if you tried to run `node .` you will be given an assertion error, this is b
 All we need to do is update the configuration object we passed into the Bot to provide these.
 
 ## Client
+
+The client is the interface for the outside world, it handles receiving input from the user and sending feedback back from the bot.
+
+For this example we are going to use the built in command line client which provides a simple REPL interface for testing our bot. 
+
+To provide this client to the bot we just need to provide a `client` key with a newly constructed `CLIClient` object:
+
+```
+var config = {
+  client: new BotKit.CLIClient()
+};
+```
+
+1 down, 2 to go
 
 ## Router
 
