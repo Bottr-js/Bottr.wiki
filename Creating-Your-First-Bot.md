@@ -1,1 +1,9 @@
-For this guide we will be building a simple bot that repeats what the user sends to it.
+For this guide we will be building a simple bot that repeats what the user sends to it. Before we begin you will need to use the ["Creating A New Project" Guide](Creating-a-new-project), to create a new `EchoBot` project.
+
+All of the code for our bot will belong in the `index.js` this is the default entry point when node is ran. Before we can write can start building anything we will need to pull in BotKit.js, to do that add this to the start of your index.js file:
+
+```
+var BotKit = require('./lib/botkit');
+```
+
+This will load the BotKit.js library into the global variable `BotKit`.
