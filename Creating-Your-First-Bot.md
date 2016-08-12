@@ -1,1 +1,1 @@
-Bot instructions here.
+For this guide we will be building a simple bot that repeats what the user sends to it.
