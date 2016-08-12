@@ -115,6 +115,6 @@ var bot = new BotKit.Bot(config);
 bot.start();
 ```
 
-If you now run `node .` you should get a REPL prompt which when you type in a message and hit enter, you should get it repeated back to you by the bot.
+If you now run `node .` you should get a REPL prompt which when you type in a message and hit enter, the bot should repeat it.
 
 Next: Deploying our bot
