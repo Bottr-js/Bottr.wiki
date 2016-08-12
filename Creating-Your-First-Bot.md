@@ -6,4 +6,13 @@ All of the code for our bot will belong in the `index.js` this is the default en
 var BotKit = require('./lib/botkit');
 ```
 
-This will load the BotKit.js library into the global variable `BotKit`.
+This will load the BotKit.js library into the global variable `BotKit`. Now we've done this we need to construct a Bot and tell it to start.
+
+To do that we need to add these lines to the file:
+
+```
+var bot = new BotKit.Bot({});
+bot.start();
+```
+
+Now if you tried to run `node .` you will be given an assertion error, this is because we are missing three key components the `Client`, the `Router` and a `Dispatcher`.
