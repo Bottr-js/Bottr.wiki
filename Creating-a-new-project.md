@@ -18,4 +18,4 @@ npm install --save BotKit.js
 
 You should now be able to import BotKit into your project.
 
-Next: Creating Your First Bot.
+Next: [Creating Your First Bot](Creating-Your-First-Bot).
