@@ -38,4 +38,30 @@ var config = {
 
 ## Router
 
+Out next step is to provide a router, this is a function which will take input received from a user and will inform the bot as to what it should do next.
+
+Since all our bot will be doing is repeating the user, we can implement a basic router ourselves. Here we have added a simple router function to our configuration.
+
+```
+var config = {
+  client: new BotKit.CLIClient()
+  router: function(bot, request, callback) {
+
+      var action = {
+        "type": "speak",
+        "request": request,
+        "message": request.message
+      }
+
+      var newContext = bot.dispatch(action)
+      callback(newContext)
+  }
+};
+```
+
+This router creates a new action to be performed containing the type, the original request and the text the bot should say.
+
+We tell the bot to dispatch this action (using the dispatcher) and we trigger the callback to say we are finished routing. Ignore the references to the context for now as we will cover them in a future guide.
+
 ## Dispatcher
+
