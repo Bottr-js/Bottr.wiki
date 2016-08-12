@@ -13,7 +13,7 @@ mkdir YourBotName && cd !$ && npm init
 
 Add BotKit.js as a dependency 
 ```
-`npm install --save BotKit.js
+npm install --save BotKit.js
 ```
 
 You should now be able to import BotKit into your project.
