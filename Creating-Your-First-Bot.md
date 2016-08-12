@@ -117,4 +117,4 @@ bot.start();
 
 If you now run `node .` you should get a REPL prompt which when you type in a message and hit enter, the bot should repeat it.
 
-Next: Deploying our bot
+Next: [Deploying Our Bot](Deploying-Our-Bot)
