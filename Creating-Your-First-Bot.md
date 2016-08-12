@@ -16,3 +16,5 @@ bot.start();
 ```
 
 Now if you tried to run `node .` you will be given an assertion error, this is because we are missing three key components the `Client`, the `Router` and a `Dispatcher`.
+
+All we need to do is update the configuration object we passed into the Bot to provide these.
