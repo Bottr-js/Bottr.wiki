@@ -147,4 +147,6 @@ This should open a new chat with our Bot (The status of the page should be Onlin
 <img alt="BotKit" src="https://raw.githubusercontent.com/jcampbell05/BotKit.js/master/assets/chat.png" height="200" />
 </p>
 
+If you want to connect to another service you can see a full list of the clients BotKit.js supports over in our [documentation](wiki).
+
 Next: [Adding Functionality](Adding-Functionality)
