@@ -82,15 +82,35 @@ var config = {
 };
 ```
 
-This will now configure our Bot to use a special Web Server configured for communicating with the Facebook Messenger Platform.
-
 ### Get the Application Secret
+
+Grab from app page
+
+```
+var config = {
+  client: new BotKit.FacebookMessengerClient({}),
+  ...
+};
+```
 
 ### Add The Messenger Product
 
 Click "Add Product" on the left of the screen and then click the "Get Started" button next to the Messenger option which will be displayed.
 
 Click "Get Started" again and we will be presented with a list of options to configure.
+
+#### Page Access Token
+
+#### Web Hooks
+
+Web hook 
+
+```
+var config = {
+  client: new BotKit.FacebookMessengerClient({}),
+  ...
+};
+```
 
 ## Testing it out
 
