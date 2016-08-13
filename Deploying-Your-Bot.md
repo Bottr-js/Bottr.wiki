@@ -8,7 +8,12 @@ So lets fix this by connecting it up to a third-party service any user can use t
 
 Before we can start connecting our Bot to Facebook we need to make sure it is avaliable online. The easiest way to do this is via Heroku who make it simple to deploy a BotKit.js Bot and provide a free tier.
 
-Visit https://www.heroku.com/ and create an account.
+Visit https://www.heroku.com/, create an account and then create a new app. Once you have given your app a name you should be presented with a screen with instructions on how to upload your Bot.
+
+![](https://github.com/jcampbell05/BotKit.js/blob/master/assets/heroku.png)
+
+
+
 
 ## Creating our Facebook Messenger Application
 
