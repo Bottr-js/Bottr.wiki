@@ -3,6 +3,7 @@
 - [Creating Your First Bot](Creating-Your-First-Bot)
 - [Deploying Your Bot](Deploying-Your-Bot)
 - [Adding Functionality](Adding-Functionality)
+- Middleware
 
 # Clients
 
