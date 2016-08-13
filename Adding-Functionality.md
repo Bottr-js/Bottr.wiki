@@ -35,11 +35,11 @@ We need to extend our dispatcher for this action, for now we will get the bot to
       switch (action.type) {
         case "speak":
         this.client.speak(action.message, request.user)
-        return
+        break
 
         case "stats":
         this.client.speak("I will show your stats for your echos", request.user)
-        return
+        break
       }
 
       return request.context
