@@ -8,9 +8,15 @@ Lets begin.
 
 ## Creating our Facebook Messenger Application
 
-The first thing we need to do is create the Facebook Page the User will use to contact our bot, you can do this [here](https://www.facebook.com/pages/create/). Skip the steps for uploading a profile picture and filling in the details of the page as you can do that later if needed.
+The first thing we need to do is create the Facebook Page the User will use to contact our bot, you can do this [here](https://www.facebook.com/pages/create/).
 
+Skip the steps for uploading a profile picture and filling in the details of the page as you can do that later if needed.
 
+The next step is to setup a Facebook Messenger Application which will connect the Page with our Bot.
+
+First create a new Web application [here](https://developers.facebook.com/quickstarts/?platform=web)
+
+<--- Screenshot of initial page ---> 
 
 ## Updating our Bot
 
