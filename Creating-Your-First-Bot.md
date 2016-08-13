@@ -53,13 +53,13 @@ var config = {
         "message": request.message
       }
 
-      var newContext = bot.dispatch(action)
+      var newContext = bot.dispatch(action, request)
       callback(newContext)
   }
 };
 ```
 
-This router creates a new action to be performed containing the type, the original request and the text the bot should say.
+This router creates a new action to be performed containing the type and the text the bot should say.
 
 We tell the bot to dispatch this action (using the dispatcher) and we trigger the callback to say we are finished routing. Ignore the references to the context for now as we will cover them in a future guide.
 
@@ -74,9 +74,9 @@ For this example we will implement this speak action so that the bot can send ba
 ```
 var config = {
   ...
-  dispatch: function(action) {
-      this.client.speak(action.message, action.request.user)
-      return action.request.context
+  dispatch: function(action, request) {
+      this.client.speak(action.message, request.user)
+      return request.context
   }
 };
 ```
@@ -98,16 +98,15 @@ var config = {
 
       var action = {
         "type": "speak",
-        "request": request,
         "message": request.message
       }
 
-      var newContext = bot.dispatch(action)
+      var newContext = bot.dispatch(action, request)
       callback(newContext)
   },
-  dispatch: function(action) {
-      this.client.speak(action.message)
-      return action.request.context
+  dispatch: function(action, request) {
+      this.client.speak(action.message, request.user)
+      return request.context
   }
 };
 
