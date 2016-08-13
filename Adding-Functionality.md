@@ -27,6 +27,29 @@ var config = {
 
 As you can see all we do is we check if the message beings with the phrase `/stats` and if so we use the `stats` action type but if not we continue to use the `speak` action like before.
 
+We need to extend our dispatcher for this action, for now we will get the bot to say a placeholder phrase until we implement the real logic.
+
+```
+  dispatch: function(action, request) {
+
+      switch (action.type) {
+        case "speak":
+        this.client.speak(action.message, request.user)
+        return
+
+        case "stats":
+        this.client.speak("I will show your stats for your echos", request.user)
+        return
+      }
+
+      return request.context
+  }
+```
+
+As you can see when the "stats" action is invoked, our bot will say the phrase "I will show your stats for your echos".
+
+If you deploy your bot to Heroku and send `/stats` you should see this.
+
 ## Keeping Track
 
 ## Testing It Out
