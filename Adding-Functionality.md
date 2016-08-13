@@ -137,9 +137,21 @@ Finally we return merge the new values for the context so that they are stored f
 
 ### Adding A Context Store
 
-Right now though if you ran your Bot it would keep reporting that you had only sent 1 message which is obviously wrong.
+Right now though if you ran your Bot it would keep reporting that you had only sent 1 message which is obviously wrong. This is because right now our Contexts are transient, the Bot creates a fresh one for each message you send and the changes our action makes are discarded once the Bot has finished.
+
+In order to persist the Context the Bot needs a way of storing and retrieving it. To enable this we just need to pass an additional value to our configuration. 
+
+We will instantiate a `MemoryContextStore`, like it's name suggests it will store the context for each user directly in an object in memory.
+
+```
+var config = {
+  contextStore: new BotKit.MemoryContextStore(),
+  ...
+}
+```
 
 ## Testing It Out
 
+Now if you send `/stats` to the bot it should tell you how many messages and words you have sent it.
 
-List Of Routers And Context Stores
+This will be our last guide on Routers and Context Stores, you can see a list of all of our implementations in our [documentation](Home#routers).
