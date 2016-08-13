@@ -19,7 +19,16 @@ We need to follow the instructions for deploying using Heroku Git, to do this yo
 Then log in to your Heroku account and follow the instructions to create a new SSH Public Key.
 
 ```
-heroku login
+$ heroku login
+```
+
+### Create a new Git repository
+
+Initialize a git repository for your Bot.
+
+```
+$ git init
+$ heroku git:remote -a <Your Heroku App Name>
 ```
 
 ## Creating our Facebook Messenger Application
