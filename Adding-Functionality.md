@@ -155,3 +155,5 @@ var config = {
 Now if you send `/stats` to the bot it should tell you how many messages and words you have sent it.
 
 This will be our last guide on Routers and Context Stores, you can see a list of all of our implementations in our [documentation](Home#routers).
+
+Next: Adding Analytics
