@@ -1,0 +1,1 @@
+This guide assumes you followed the ["Creating Your First Bot" Guide](Creating-Your-First-Bot).
