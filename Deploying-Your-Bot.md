@@ -33,6 +33,14 @@ $ heroku git:remote -a <YourHerokuAppName>
 
 ### Deploy your Bot
 
+Create a `Procfile` with the following content.
+
+```
+web: node . 
+```
+
+This tells Heroku what command to invoke to start your Bot.
+
 Commit your code to the repository and deploy it to Heroku using Git.
 
 ```
@@ -65,7 +73,20 @@ Once this is done you can then click the skip button at the top of the page whic
 
 ## Hooking up your Bot
 
-### Update the client used
+### Update the client
+
+Now we will update the configuration of our bot to use the `FacebookMessengerClient`.
+
+```
+var config = {
+  client: new BotKit.FacebookMessengerClient({}),
+  ...
+};
+```
+
+This will now configure our Bot to use a special Web Server configured for communicating with the Facebook Messenger Platform. To tell Heroku what t
+
+
 
 ### Get the Application Secret
 
