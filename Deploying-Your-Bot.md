@@ -12,6 +12,8 @@ Visit https://www.heroku.com/, create an account and then create a new app. Once
 
 ![](https://github.com/jcampbell05/BotKit.js/blob/master/assets/heroku.png)
 
+### Install the Heroku Toolbelt
+
 We need to follow the instructions for deploying using Heroku Git, to do this you need to install the [Heroku Toolkit](https://toolbelt.heroku.com/).
 
 Then log in to your Heroku account and follow the instructions to create a new SSH Public Key.
