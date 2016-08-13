@@ -101,6 +101,15 @@ Click "Get Started" again and we will be presented with a list of options to con
 
 #### Page Access Token
 
+Token
+
+```
+var config = {
+  client: new BotKit.FacebookMessengerClient({}),
+  ...
+};
+```
+
 #### Web Hooks
 
 Web hook 
@@ -113,6 +122,13 @@ var config = {
 ```
 
 ## Testing it out
+
+```
+var config = {
+  client: new BotKit.FacebookMessengerClient({}),
+  ...
+};
+```
 
 If we deploy this to Heroku once more we will be able to visit the URL for your bot and see  "Error, wrong validation token".
 
