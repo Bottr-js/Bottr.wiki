@@ -120,4 +120,6 @@ If you now run `node .` you should get a REPL prompt which when you type in a me
 <img alt="BotKit" src="https://raw.githubusercontent.com/jcampbell05/BotKit.js/master/assets/repl.png" height="200" />
 </p>
 
+To see our list of built in Routers, read our [documentation](Home#routers).
+
 Next: [Deploying Your Bot](Deploying-Your-Bot)
