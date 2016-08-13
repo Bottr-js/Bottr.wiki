@@ -6,6 +6,10 @@ So lets fix this by connecting it up to a third-party service any user can use t
 
 Lets begin.
 
+## Deploying to Heroku
+
+
+
 ## Creating our Facebook Messenger Application
 
 The first thing we need to do is create the Facebook Page the User will use to contact our bot, you can do this [here](https://www.facebook.com/pages/create/).
@@ -19,7 +23,5 @@ First create a new Web application [here](https://developers.facebook.com/quicks
 <--- Screenshot of initial page ---> 
 
 ## Updating our Bot
-
-## Deploying to Heroku
 
 ## Testing it out
