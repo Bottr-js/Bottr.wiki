@@ -4,11 +4,11 @@ So we have a Bot that we can talk to and it can respond to us via the command li
 
 So lets fix this by connecting it up to a third-party service any user can use to communicate with the Bot without having to install anything. We will be updating the code for our Bot to support communication from Facebook Messenger and deploying this code on Heroku.
 
-Lets begin.
-
 ## Deploying to Heroku
 
+Before we can start connecting our Bot to Facebook we need to make sure it is avaliable online. The easiest way to do this is via Heroku who make it simple to deploy a BotKit.js Bot and provide a free tier.
 
+Visit https://www.heroku.com/ and create an account.
 
 ## Creating our Facebook Messenger Application
 
