@@ -55,6 +55,10 @@ First create a new Web application [here](https://developers.facebook.com/quicks
 
 ![](https://raw.githubusercontent.com/jcampbell05/BotKit.js/master/assets/new-facebook-app.png)
 
+You should then be taken to a "Quick Start for Website" page, at the bottom they will ask you for the URL for your Bot. Enter the one given to you from Heroku when you deployed your Bot.
+
+Once this is done you can then click the skip button at the top of the page.
+
 ## Updating our Bot
 
 ## Testing it out
