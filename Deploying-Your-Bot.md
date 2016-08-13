@@ -143,4 +143,8 @@ To test it out simply go back to your Facebook Page, Click the configure a butto
 
 This should open a new chat with our Bot (The status of the page should be Online), if we send a message the Bot will send us the same message back to us.
 
+<p align="center">
+<img alt="BotKit" src="https://raw.githubusercontent.com/jcampbell05/BotKit.js/master/assets/chat.png" height="200" />
+</p>
+
 Next: Adding Functionality To Your Bot
