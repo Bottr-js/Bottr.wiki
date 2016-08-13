@@ -45,9 +45,13 @@ Heroku will then take your Bot, detect that is a BotKit.js project and setup the
 
 ## Creating our Facebook Messenger Application
 
+### Create a Facebook Page
+
 The first thing we need to do is create the Facebook Page the User will use to contact our bot, you can do this [here](https://www.facebook.com/pages/create/).
 
 Skip the steps for uploading a profile picture and filling in the details of the page as you can do that later if needed.
+
+### Create a Facebook Application
 
 The next step is to setup a Facebook Messenger Application which will connect the Page with our Bot.
 
@@ -57,8 +61,18 @@ First create a new Web application [here](https://developers.facebook.com/quicks
 
 You should then be taken to a "Quick Start for Website" page, at the bottom they will ask you for the URL for your Bot. Enter the one given to you from Heroku when you deployed your Bot.
 
-Once this is done you can then click the skip button at the top of the page.
+Once this is done you can then click the skip button at the top of the page which will take you to your newly created Application.
 
-## Updating our Bot
+## Hooking up your Bot
+
+### Update the client used
+
+### Get the Application Secret
+
+### Add The Messenger Product
+
+Click "Add Product" on the left of the screen and then click the "Get Started" button next to the Messenger option which will be displayed.
+
+Click "Get Started" again and we will be presented with a list of options to configure.
 
 ## Testing it out
