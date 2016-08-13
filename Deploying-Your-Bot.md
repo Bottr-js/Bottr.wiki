@@ -28,7 +28,7 @@ Initialize a git repository for your Bot.
 
 ```
 $ git init
-$ heroku git:remote -a <Your Heroku App Name>
+$ heroku git:remote -a <YourHerokuAppName>
 ```
 
 ## Creating our Facebook Messenger Application
