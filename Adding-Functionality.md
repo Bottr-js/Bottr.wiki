@@ -155,5 +155,3 @@ var config = {
 Now if you send `/stats` to the bot it should tell you how many messages and words you have sent it.
 
 To see other options for Context Stores, you can see a list of all of our implementations in our [documentation](Home#context-stores).
-
-Next: [Adding Analytics](Adding-Analytics)
