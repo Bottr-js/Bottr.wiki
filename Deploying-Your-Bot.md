@@ -12,4 +12,4 @@ Lets begin.
 
 ## Deploying to Heroku
 
-## Testing 
+## Testing it out
