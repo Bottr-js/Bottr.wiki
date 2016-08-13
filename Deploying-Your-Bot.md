@@ -31,6 +31,18 @@ $ git init
 $ heroku git:remote -a <YourHerokuAppName>
 ```
 
+### Deploy your Bot
+
+Commit your code to the repository and deploy it to Heroku using Git.
+
+```
+$ git add .
+$ git commit -am "the humans are dead"
+$ git push heroku master
+```
+
+Heroku will then take your Bot, detect that is a BotKit.js project and setup the environment. It will give you a URL from where your Bot will be accessible but we still have a little more work to do before we will see anything.
+
 ## Creating our Facebook Messenger Application
 
 The first thing we need to do is create the Facebook Page the User will use to contact our bot, you can do this [here](https://www.facebook.com/pages/create/).
