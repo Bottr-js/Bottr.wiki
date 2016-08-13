@@ -104,11 +104,40 @@ var defaults = {
 
 On the first line we declare some default properties to use when the Context doesn't contain them. For our `stats` action we declare a default value of 0 for the number of messages and words for a conversation with a user.
 
+```
+var context = Object.assign({}, defaults, request.context)
+```
+
+Next we merge our defaults with the current context for the user, so we either get our default values we set above or the last values that were stored in the context.
+
+```
+var messageCount = context.messageCount + 1;
+var wordCount = context.wordCount + request.message.split(" ").length;
+```
+
+We calculate the new number of messages and words the user sent.
+
+```
+case "stats":
+this.client.speak("Total Message Count: " + messageCount, request.user)
+this.client.speak("Total Word Count: " + wordCount, request.user)
+break
+```
+
+We send these values to the user.
+
+```
+return Object.assign({}, request.context, {
+  messageCount: messageCount,
+  wordCount: wordCount
+})
+```
+
+Finally we return merge the new values for the context so that they are stored for the next action that is ran. This allows us to keep a rolling counter of the messages and words a user has sent.
+
 ### Adding A Context Store
 
-In order for us to start using the Context we need to tell our Bot how we would like it loaded and retrieved. 
-
-
+Right now though if you ran your Bot it would keep reporting that you had only sent 1 message which is obviously wrong.
 
 ## Testing It Out
 
