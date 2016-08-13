@@ -84,11 +84,13 @@ var config = {
 
 ### Get the Application Secret
 
-Grab from app page
+Go to your Facebook Application and click the "show" button for the App Secrete. Copy the text that is displayed and add it to your FacebookMessengerClient configuration
 
 ```
 var config = {
-  client: new BotKit.FacebookMessengerClient({}),
+  client: new BotKit.FacebookMessengerClient({
+   appSecret: '<YourAppSecret>',
+  }),
   ...
 };
 ```
