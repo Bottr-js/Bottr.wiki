@@ -8,6 +8,8 @@ Lets begin.
 
 ## Creating our Facebook Messenger Application
 
+The first thing we need to do is create a Facebook Messenger Application and a Facebook Page which users will use to interact with it.
+
 ## Updating our Bot
 
 ## Deploying to Heroku
