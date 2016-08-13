@@ -103,35 +103,44 @@ Click "Get Started" again and we will be presented with a list of options to con
 
 #### Page Access Token
 
-Token
+For the Token Generation section of the page, select your Facebook Page, Authenticate and then copy the Page Access Token that is displayed. Again you will need to add this to your FacebookMessengerClient configuration.
 
 ```
 var config = {
-  client: new BotKit.FacebookMessengerClient({}),
+  client: new BotKit.FacebookMessengerClient({
+    ...
+    pageAccessToken: '<YourPageAccessToken>'
+  }),
   ...
 };
 ```
 
 #### Web Hooks
 
-Web hook 
+We now need to configure the web hooks for your bot which Facebook will call when a user performs an action with the chat for your Facebook Page.
+
+First lets create a Validation Secret, this will be a string Facebook will use to verify its talking to your bot when creating the hooks.
 
 ```
 var config = {
-  client: new BotKit.FacebookMessengerClient({}),
+  client: new BotKit.FacebookMessengerClient({
+    ...
+    validationSecret: '<CreateYourOwnSecret>'
+  }),
   ...
 };
 ```
+
+In the Webhooks section click "Setup Webhooks", for the callback URL you need to enter "<YourBotURL>/webhook" and for the verify token enter in your validation secret you added to your bot.
+
+Check the `message_deliveries`, `messaging_optins`, `messaging_postbacks` and `messages` options. Before you click save you will need to deploy your Bot once more to Heroku so that it is updated with the new Client and Tokens.
+
+Visit the URL for your bot, if you see  "Error, wrong validation token" then it is working. Go back to Facebook and now click save if all is working then your Webhooks will be saved.
 
 ## Testing it out
 
-```
-var config = {
-  client: new BotKit.FacebookMessengerClient({}),
-  ...
-};
-```
+To test it out simply go back to your Facebook Page, Click the configure a button option and add a new "Send Message" Button. Then hover over it and click the "Test Button" option.
 
-If we deploy this to Heroku once more we will be able to visit the URL for your bot and see  "Error, wrong validation token".
+This should open a new chat with our Bot (The status of the page should be Online), if we send a message the Bot will send us the same message back to us.
 
-Then you have successfully got your Bot to run the Facebook Messenger Client.
+Next: Adding Functionality To Your Bot
