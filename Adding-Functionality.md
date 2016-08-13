@@ -54,11 +54,15 @@ So now we need to make our bot keep track of the stats for our messages and to p
 
 The context is an object full of the data used by your Router and Actions to make decisions about what should happen. BotKit.js automatically stores and retrieves the current context for each conversation of a user for you.
 
-When an action is triggered it is given this context and then given the opportunity to return a new context full of new data for any future actions with that user.
+When an action is triggered it is given this context and then given the opportunity to return a new context full of new data for any future actions with that user. 
 
- 
+Let start breaking it down.
+
+### Adding A Context Store
+
+### Updating The Stats Action
 
 ## Testing It Out
 
 
-List Of Routers
+List Of Routers And Context Stores
