@@ -12,8 +12,7 @@ Visit https://www.heroku.com/, create an account and then create a new app. Once
 
 ![](https://github.com/jcampbell05/BotKit.js/blob/master/assets/heroku.png)
 
-
-
+We need to follow the instructions for deploying using Heroku Git, to do this you need to have the Heroku Toolkit installed. You can get it [here](https://toolbelt.heroku.com/).
 
 ## Creating our Facebook Messenger Application
 
