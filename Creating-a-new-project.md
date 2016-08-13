@@ -8,7 +8,7 @@ $ brew install node
 
 Create a new project folder and initialise the folder structure 
 ```
-mkdir YourBotName && cd !$ && npm init
+$ mkdir <YourBotName> && cd !$ && npm init
 ```
 
 Add BotKit.js as a dependency 
