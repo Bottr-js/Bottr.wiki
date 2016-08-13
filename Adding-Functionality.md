@@ -50,7 +50,7 @@ As you can see when the "stats" action is invoked, our bot will say the phrase "
 
 ## Keeping Track
 
-So now we need to make our bot keep track of the stats for our messages and to print them out.
+So now we need to make our bot keep track of the stats for our messages and to print them out. We are going to use the context for this.
 
 
 
