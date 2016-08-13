@@ -75,7 +75,7 @@ For this example we will implement this speak action so that the bot can send ba
 var config = {
   ...
   dispatch: function(action) {
-      this.client.speak(action.message)
+      this.client.speak(action.message, action.request.user)
       return action.request.context
   }
 };
