@@ -53,7 +53,7 @@ The next step is to setup a Facebook Messenger Application which will connect th
 
 First create a new Web application [here](https://developers.facebook.com/quickstarts/?platform=web)
 
-<--- Screenshot of initial page ---> 
+![](https://raw.githubusercontent.com/jcampbell05/BotKit.js/master/assets/new-facebook-app.png)
 
 ## Updating our Bot
 
