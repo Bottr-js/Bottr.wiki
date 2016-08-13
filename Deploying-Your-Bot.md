@@ -82,9 +82,7 @@ var config = {
 };
 ```
 
-This will now configure our Bot to use a special Web Server configured for communicating with the Facebook Messenger Platform. If we deploy this to Heroku once more we will be able to visit the URL for your bot and see the following page.
-
-
+This will now configure our Bot to use a special Web Server configured for communicating with the Facebook Messenger Platform.
 
 ### Get the Application Secret
 
@@ -95,3 +93,7 @@ Click "Add Product" on the left of the screen and then click the "Get Started" b
 Click "Get Started" again and we will be presented with a list of options to configure.
 
 ## Testing it out
+
+If we deploy this to Heroku once more we will be able to visit the URL for your bot and see  "Error, wrong validation token".
+
+Then you have successfully got your Bot to run the Facebook Messenger Client.
