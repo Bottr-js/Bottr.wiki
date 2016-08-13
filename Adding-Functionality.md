@@ -46,9 +46,11 @@ We need to extend our dispatcher for this action, for now we will get the bot to
   }
 ```
 
-As you can see when the "stats" action is invoked, our bot will say the phrase "I will show your stats for your echos". If you deploy your bot to Heroku and send `/stats` you will see it.
+As you can see when the "stats" action is invoked, our bot will say the phrase "I will show your stats for your echos". If you deploy your bot to Heroku and send `/stats` on Messenger you will see it.
 
 ## Keeping Track
+
+So now we need to make our bot keep track of the stats for our messages and to print them out.
 
 
 
