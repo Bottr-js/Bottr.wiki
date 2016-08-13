@@ -2,7 +2,7 @@ It should only take three simple steps to get up and running with BotKit.js.
 
 Install Node & NPM using Homebrew
 ```
-brew install node
+$ brew install node
 ```
 
 
@@ -13,7 +13,7 @@ mkdir YourBotName && cd !$ && npm init
 
 Add BotKit.js as a dependency 
 ```
-npm install --save BotKit.js
+$ npm install --save BotKit.js
 ```
 
 You should now be able to import BotKit into your project.
