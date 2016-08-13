@@ -147,4 +147,4 @@ This should open a new chat with our Bot (The status of the page should be Onlin
 <img alt="BotKit" src="https://raw.githubusercontent.com/jcampbell05/BotKit.js/master/assets/chat.png" height="200" />
 </p>
 
-Next: Adding Functionality To Your Bot
+Next: Adding Functionality
