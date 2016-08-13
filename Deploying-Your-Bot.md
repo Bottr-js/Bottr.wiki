@@ -33,13 +33,11 @@ $ heroku git:remote -a <YourHerokuAppName>
 
 ### Deploy your Bot
 
-Create a `Procfile` with the following content.
+Create a `Procfile` with the following content; This tells Heroku what command to invoke to start your Bot.
 
 ```
 web: node . 
 ```
-
-This tells Heroku what command to invoke to start your Bot.
 
 Commit your code to the repository and deploy it to Heroku using Git.
 
@@ -84,7 +82,7 @@ var config = {
 };
 ```
 
-This will now configure our Bot to use a special Web Server configured for communicating with the Facebook Messenger Platform. To tell Heroku what t
+This will now configure our Bot to use a special Web Server configured for communicating with the Facebook Messenger Platform. If we deploy this to Heroku once more we will be able to visit the URL for your bot and see the following page.
 
 
 
