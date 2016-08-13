@@ -135,7 +135,7 @@ In the Webhooks section click "Setup Webhooks", for the callback URL you need to
 
 Check the `message_deliveries`, `messaging_optins`, `messaging_postbacks` and `messages` options. Before you click save you will need to deploy your Bot once more to Heroku so that it is updated with the new Client and Tokens.
 
-Visit the URL for your bot, if you see  "Error, wrong validation token" then it is working. Go back to Facebook and now click save if all is working then your Webhooks will be saved.
+Visit the URL for your bot, if you see  "Error, wrong validation token" then it is working. Go back to Facebook and now click save; if all is working then your Webhooks will be saved.
 
 ## Testing it out
 
