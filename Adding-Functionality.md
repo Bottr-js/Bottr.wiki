@@ -58,9 +58,57 @@ When an action is triggered it is given this context and then given the opportun
 
 Let start breaking it down.
 
+### Updating The Stats Action
+
+```
+var config = {
+  ...
+  dispatch: function(action, request) {
+
+      var defaults = {
+        messageCount: 0,
+        wordCount: 0
+      }
+
+      var context = Object.assign({}, defaults, request.context)
+      var messageCount = context.messageCount + 1;
+      var wordCount = context.wordCount + request.message.split(" ").length;
+
+      switch (action.type) {
+        case "speak":
+        this.client.speak(action.message, request.user)
+        break
+
+        case "stats":
+        this.client.speak("Total Message Count: " + messageCount, request.user)
+        this.client.speak("Total Word Count: " + wordCount, request.user)
+        break
+      }
+
+      return Object.assign({}, request.context, {
+        messageCount: messageCount,
+        wordCount: wordCount
+      })
+  }
+};
+```
+
+The snippet above is pretty long so lets start breaking it down:
+
+```
+var defaults = {
+   messageCount: 0,
+   wordCount: 0
+}
+```
+
+On the first line we declare some default properties to use when the Context doesn't contain them. For our `stats` action we declare a default value of 0 for the number of messages and words for a conversation with a user.
+
 ### Adding A Context Store
 
-### Updating The Stats Action
+In order for us to start using the Context we need to tell our Bot how we would like it loaded and retrieved. 
+
+
 
 ## Testing It Out
 
