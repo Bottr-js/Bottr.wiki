@@ -37,16 +37,19 @@ Now we need to define our first custom action, like so:
 bot.action('stats', function(payload, request){
 
   bot.speak({
-    message: "I will show your stats for your echos"
+    message: "Total Message Count: " + request.context.messageCount
+  }, request)
+
+  bot.speak({
+    message: "Total Word Count: " + request.context.wordCount
   }, request)
 
   return request.context
 })
-
-bot.start()
+...
 ```
 
-As you can see when the "stats" action is invoked, our bot will say the phrase "I will show your stats for your echos". If you deploy your bot to Heroku and send `/stats` on Messenger you will see it.
+As you can see when the "stats" action is invoked, our bot will now print out the stats. If you deploy your bot to Heroku and send `/stats` on Messenger you will see it but you may notice instead of a number we get "undefined".
 
 ## Keeping Track
 
@@ -54,43 +57,37 @@ So now we need to make our bot keep track of the stats for our messages and to p
 
 The context is an object full of the data used by your Router and Actions to make decisions about what should happen. BotKit.js automatically stores and retrieves the current context for each conversation of a user for you.
 
+Right now our bot prints "undefined" because we don't yet store anything in that context.
+
 When an action is triggered it is given this context and then given the opportunity to return a new context full of new data for any future actions with that user. 
 
-Let start breaking it down.
+In our existing actions we've chosen to leave the context as is and just return it, instead to pull off calculating the stats we are going to use Middleware.
 
-### Updating The Stats Action
+### Middleware
+
+Middleware is a function that is called before any action is triggered in the Bot, it also allows us to return a new context like an action would.
+
+This behaviour is a great fit for our `stats` functionality, so lets look at how we would use middleware to finish implementing our `stats` action.
 
 ```
-var config = {
-  ...
-  dispatch: function(action, request) {
-
-      var defaults = {
-        messageCount: 0,
-        wordCount: 0
-      }
-
-      var context = Object.assign({}, defaults, request.context)
-      var messageCount = context.messageCount + 1;
-      var wordCount = context.wordCount + request.message.split(" ").length;
-
-      switch (action.type) {
-        case "speak":
-        this.client.speak(action.message, request.user)
-        break
-
-        case "stats":
-        this.client.speak("Total Message Count: " + messageCount, request.user)
-        this.client.speak("Total Word Count: " + wordCount, request.user)
-        break
-      }
-
-      return Object.assign({}, request.context, {
-        messageCount: messageCount,
-        wordCount: wordCount
-      })
+bot.use(function(action, request){
+...
+  var defaults = {
+    messageCount: 0,
+    wordCount: 0
   }
-};
+
+  var context = Object.assign({}, defaults, request.context)
+
+  var messageCount = context.messageCount + 1;
+  var wordCount = context.wordCount + request.message.split(" ").length;
+
+  return Object.assign({}, context, {
+    messageCount: messageCount,
+    wordCount: wordCount
+  })
+})
+...
 ```
 
 The snippet above is pretty long so lets start breaking it down:
@@ -102,7 +99,7 @@ var defaults = {
 }
 ```
 
-On the first line we declare some default properties to use when the Context doesn't contain them. For our `stats` action we declare a default value of 0 for the number of messages and words for a conversation with a user.
+On the first line we declare some default properties to use when the Context doesn't contain them. We declare a default value of 0 for the number of messages and words for a conversation with a user.
 
 ```
 var context = Object.assign({}, defaults, request.context)
@@ -118,15 +115,6 @@ var wordCount = context.wordCount + request.message.split(" ").length;
 We calculate the new number of messages and words the user sent.
 
 ```
-case "stats":
-this.client.speak("Total Message Count: " + messageCount, request.user)
-this.client.speak("Total Word Count: " + wordCount, request.user)
-break
-```
-
-We send these values to the user.
-
-```
 return Object.assign({}, request.context, {
   messageCount: messageCount,
   wordCount: wordCount
@@ -135,9 +123,11 @@ return Object.assign({}, request.context, {
 
 Finally we return merge the new values for the context so that they are stored for the next action that is ran. This allows us to keep a rolling counter of the messages and words a user has sent.
 
+Now the `stats` action should now have these values in the context and should stop printing "undefined".
+
 ### Adding A Context Store
 
-Right now though if you ran your Bot it would keep reporting that you had only sent 1 message which is obviously wrong. This is because right now our Contexts are transient, the Bot creates a fresh one for each message you send and the changes our action makes are discarded once the Bot has finished.
+Right now though if you ran your Bot it would keep reporting that you had only sent 1 message which is obviously wrong. This is because right now our Contexts are transient, the Bot creates a fresh one for each message you send and the changes our actions and middleware make are discarded once the Bot has finished.
 
 In order to persist the Context the Bot needs a way of storing and retrieving it. To enable this we just need to pass an additional value to our configuration. 
 
@@ -154,4 +144,4 @@ var config = {
 
 Now if you send `/stats` to the bot it should tell you how many messages and words you have sent it.
 
-To see other options for Context Stores, you can see a list of all of our implementations in our [documentation](Home#context-stores).
+We don't recommend using `MemoryContextStore` for production if you can. To see other options for Context Stores, you can see a list of all of our implementations in our [documentation](Home#context-stores).
