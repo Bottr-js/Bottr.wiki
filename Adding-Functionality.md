@@ -16,8 +16,10 @@ var config = {
   router: function(bot, request, callback) {
 
       var action = {
-        "type": (request.message.indexOf("/stats") === 0) ? "stats" : "speak",
-        "message": request.message
+        name: (request.message.indexOf("/stats") === 0) ? "stats" : "speak",
+        payload: {
+          message: request.message
+        }
       }
 
       var newContext = bot.dispatch(action, request)
