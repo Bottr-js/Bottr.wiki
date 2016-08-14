@@ -71,7 +71,6 @@ This behaviour is a great fit for our `stats` functionality, so lets look at how
 
 ```
 bot.use(function(action, request){
-...
   var defaults = {
     messageCount: 0,
     wordCount: 0
