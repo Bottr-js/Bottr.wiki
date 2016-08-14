@@ -2,7 +2,7 @@ This guide assumes you have read the ["Deploying Your Bot" Guide](https://github
 
 We are going to be adding our first piece of real functionality to our bot. The user will be able to ask the Bot to print out some stats about their conversation.
 
-This will contain number of words and number of messages.
+This will contain number of words and number of messages the user has ever sent to the Bot.
 
 ## Adding A New Action
 
@@ -29,23 +29,17 @@ var config = {
 
 As you can see all we do is we check if the message beings with the phrase `/stats` and if so we use the `stats` action type but if not we continue to use the `speak` action like before.
 
-We need to extend our dispatcher for this action, for now we will get the bot to say a placeholder phrase until we implement the real logic.
+Now we need to define our first custom action, like so:
 
 ```
-  dispatch: function(action, request) {
+bot.action('stats', function(payload, request){
 
-      switch (action.type) {
-        case "speak":
-        this.client.speak(action.message, request.user)
-        break
+  bot.speak({
+    message: "I will show your stats for your echos"
+  }, request)
 
-        case "stats":
-        this.client.speak("I will show your stats for your echos", request.user)
-        break
-      }
-
-      return request.context
-  }
+  return request.context
+})
 ```
 
 As you can see when the "stats" action is invoked, our bot will say the phrase "I will show your stats for your echos". If you deploy your bot to Heroku and send `/stats` on Messenger you will see it.
