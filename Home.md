@@ -11,4 +11,9 @@
 
 # Routers
 
+- Wit.ai
+
 # Context Stores
+
+- Memory
+- Redis
