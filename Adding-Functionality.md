@@ -32,6 +32,8 @@ As you can see all we do is we check if the message beings with the phrase `/sta
 Now we need to define our first custom action, like so:
 
 ```
+...
+
 bot.action('stats', function(payload, request){
 
   bot.speak({
@@ -40,6 +42,8 @@ bot.action('stats', function(payload, request){
 
   return request.context
 })
+
+bot.start()
 ```
 
 As you can see when the "stats" action is invoked, our bot will say the phrase "I will show your stats for your echos". If you deploy your bot to Heroku and send `/stats` on Messenger you will see it.
