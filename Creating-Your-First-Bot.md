@@ -48,9 +48,10 @@ var config = {
   router: function(bot, request, callback) {
 
       var action = {
-        "type": "speak",
-        "request": request,
-        "message": request.message
+        name: "speak",
+        payload: {
+          message: request.message
+        }
       }
 
       var newContext = bot.dispatch(action, request)
@@ -59,31 +60,9 @@ var config = {
 };
 ```
 
-This router creates a new action to be performed containing the type and the text the bot should say.
+This router prepares for the built in "speak" action to be triggered and passes the message that should be sent to the user via the payload.
 
-We tell the bot to dispatch this action (using the dispatcher) and we trigger the callback to say we are finished routing. Ignore the references to the context for now as we will cover them in a future guide.
-
-## Dispatcher
-
-The dispatcher like it's name is in charge of dispatching or handling actions that the router has decided the bot needs to perform.
-
-You can implement as many actions as you like but you should at least implement the "speak" action as it is part of the standard set of actions triggered by the built in Routers of BotKit.js.
-
-For this example we will implement this speak action so that the bot can send back the repeated text to the user. This would look something like this.
-
-```
-var config = {
-  ...
-  dispatch: function(action, request) {
-      this.client.speak(action.message, request.user)
-      return request.context
-  }
-};
-```
-
-Here we tell the client to speak the message provided to us in the action and then we return a context back to the bot (again ignore this for now).
-
-And thats it.
+We tell the bot to dispatch this action and we trigger the callback to say we are finished routing. Ignore the references to the context for now as we will cover them in a future guide.
 
 ## Testing it out
 
@@ -97,16 +76,14 @@ var config = {
   router: function(bot, request, callback) {
 
       var action = {
-        "type": "speak",
-        "message": request.message
+        name: "speak",
+        payload: {
+          message: request.message
+        }
       }
 
       var newContext = bot.dispatch(action, request)
       callback(newContext)
-  },
-  dispatch: function(action, request) {
-      this.client.speak(action.message, request.user)
-      return request.context
   }
 };
 
