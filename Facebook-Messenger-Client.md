@@ -1,8 +1,12 @@
-This client implements a REPL interface which you can use to communicate and test your bot on a local enviroment via the command line.
+This client implements a Web Server configured to handle communication to and from your Bot via Facebook Messenger.
 
 ```
 var config = {
-   client: new BotKit.CLIClient()
+  client: new BotKit.FacebookMessengerClient({
+    appSecret: <Your App Secret>,
+    pageAccessToken: <Your Page Access Token>,
+    validationSecret: <Create Validation Secret For Validating Web Hooks>
+  })
 }
 ```
 
