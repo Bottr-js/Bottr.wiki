@@ -48,9 +48,9 @@ var config = {
   router: function(bot, request, callback) {
 
       var action = {
-        name: "speak",
+        name: "send",
         payload: {
-          message: request.message
+          text: request.message
         }
       }
 
@@ -60,7 +60,7 @@ var config = {
 };
 ```
 
-This router prepares for the built in "speak" action to be triggered and passes the message that should be sent to the user via the payload.
+This router prepares for the built in "send" action to be triggered and passes the text that should be sent to the user via the payload.
 
 We tell the bot to dispatch this action and we trigger the callback to say we are finished routing. Ignore the references to the context for now as we will cover them in a future guide.
 
@@ -76,9 +76,9 @@ var config = {
   router: function(bot, request, callback) {
 
       var action = {
-        name: "speak",
+        name: "text",
         payload: {
-          message: request.message
+          text: request.message
         }
       }
 
