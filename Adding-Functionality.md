@@ -16,7 +16,7 @@ var config = {
   router: function(bot, request, callback) {
 
       var action = {
-        name: (request.message.indexOf("/stats") === 0) ? "stats" : "speak",
+        name: (request.message.indexOf("/stats") === 0) ? "stats" : "send",
         payload: {
           message: request.message
         }
@@ -27,7 +27,7 @@ var config = {
   },
 ```
 
-As you can see all we do is we check if the message beings with the phrase `/stats` and if so we use the `stats` action type but if not we continue to use the `speak` action like before.
+As you can see all we do is we check if the message beings with the phrase `/stats` and if so we use the `stats` action type but if not we continue to use the `send` action like before.
 
 Now we need to define our first custom action, like so:
 
