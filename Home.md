@@ -15,5 +15,5 @@
 
 # Context Stores
 
-- Memory
-- Redis
+- [Memory](Memory-Context-Store)
+- [Redis](Redis-Context-Store)
