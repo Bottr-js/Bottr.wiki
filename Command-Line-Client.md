@@ -5,3 +5,7 @@ var config = {
    client: new BotKit.CLIClient()
 }
 ```
+
+<p align="center">
+<img alt="BotKit" src="https://raw.githubusercontent.com/jcampbell05/BotKit.js/master/assets/repl.png" height="200" />
+</p>
