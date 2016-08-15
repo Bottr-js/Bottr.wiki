@@ -7,5 +7,5 @@ var config = {
 ```
 
 <p align="center">
-<img alt="BotKit" src="https://raw.githubusercontent.com/jcampbell05/BotKit.js/master/assets/chat.png" height="400" />
+<img alt="BotKit" src="https://raw.githubusercontent.com/jcampbell05/BotKit.js/master/assets/chat.png" height="300" />
 </p>
