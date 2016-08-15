@@ -6,8 +6,8 @@
 
 # Clients
 
-- Command Line
-- Facebook Messenger
+- [Command Line](Command-Line-Client)
+- [Facebook Messenger](Facebook-Messenger-Client)
 
 # Routers
 
