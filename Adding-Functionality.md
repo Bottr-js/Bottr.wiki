@@ -36,11 +36,11 @@ Now we need to define our first custom action, like so:
 
 bot.action('stats', function(payload, request){
 
-  bot.speak({
+  bot.send({
     message: "Total Message Count: " + request.context.messageCount
   }, request)
 
-  bot.speak({
+  bot.send({
     message: "Total Word Count: " + request.context.wordCount
   }, request)
 
