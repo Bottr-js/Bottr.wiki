@@ -86,18 +86,7 @@ bot.spawn({
 });
 ```
 
-### Get the Application Secret
-
-Go to your Facebook Application and click the "show" button for the App Secrete. Copy the text that is displayed and add it to your FacebookMessengerClient configuration
-
-```
-var config = {
-  client: new BotKit.FacebookMessengerClient({
-   appSecret: '<YourAppSecret>',
-  }),
-  ...
-};
-```
+The `messenger-bot` adapter reads the tokens from the environmental variables, so lets add these so we can start talking to our bot via facebook.
 
 ### Add The Messenger Product
 
@@ -107,16 +96,12 @@ Click "Get Started" again and we will be presented with a list of options to con
 
 #### Page Access Token
 
-For the Token Generation section of the page, select your Facebook Page, Authenticate and then copy the Page Access Token that is displayed. Again you will need to add this to your FacebookMessengerClient configuration.
+For the Token Generation section of the page, select your Facebook Page, Authenticate and then copy the Page Access Token that is displayed. You will need to set the environmental variable on heroku.
+
+Just run this in your command line.
 
 ```
-var config = {
-  client: new BotKit.FacebookMessengerClient({
-    ...
-    pageAccessToken: '<YourPageAccessToken>'
-  }),
-  ...
-};
+heroku config:set MESSENGER_ACCESS_TOKEN="<YourPageToken>"
 ```
 
 #### Web Hooks
@@ -126,30 +111,20 @@ We now need to configure the web hooks for your bot which Facebook will call whe
 First lets create a Validation Secret, this will be a string Facebook will use to verify its talking to your bot when creating the hooks.
 
 ```
-var config = {
-  client: new BotKit.FacebookMessengerClient({
-    ...
-    validationSecret: '<CreateYourOwnSecret>'
-  }),
-  ...
-};
+heroku config:set MESSENGER_VERIFY_TOKEN="<CreateYourOwnSecret>"
 ```
 
 In the Webhooks section click "Setup Webhooks", for the callback URL you need to enter "<YourBotURL>/webhook" and for the verify token enter in your validation secret you added to your bot.
 
 Check the `message_deliveries`, `messaging_optins`, `messaging_postbacks` and `messages` options. Before you click save you will need to deploy your Bot once more to Heroku so that it is updated with the new Client and Tokens.
 
-Visit the URL for your bot, if you see  "Error, wrong validation token" then it is working. Go back to Facebook and now click save; if all is working then your Webhooks will be created.
+Visit the URL for your bot, if you see  "Cannot GET /" then it is working. Go back to Facebook and now click save; if all is working then your Webhooks will be created.
 
 ## Testing it out
 
 To test it out simply go back to your Facebook Page, Click the configure a button option and add a new "Send Message" Button. Then hover over it and click the "Test Button" option.
 
 This should open a new chat with our Bot (The status of the page should be Online), if we send a message the Bot will send us the same message back to us.
-
-<p align="center">
-<img alt="BotKit" src="https://raw.githubusercontent.com/jcampbell05/BotKit.js/master/assets/chat.png" height="200" />
-</p>
 
 If you want to connect to another service you can see a full list of the clients BotKit.js supports over in our [documentation](home#clients).
 
