@@ -1,10 +1,12 @@
 This guide assumes you have read the ["Deploying Your Bot" Guide](https://github.com/jcampbell05/BotKit.js/wiki/Deploying-Your-Bot).
 
-We are going to be adding our first piece of real functionality to our bot. The user will be able to ask the Bot to print out some stats about their conversation.
+We are going to be adding our first piece of real functionality to our bot. We will tweak the bot to repeat what the user sends to it and then we will allow the user to ask the bot to send it statics about the number of words and messages the user sent.
 
-This will contain number of words and number of messages the user has ever sent to the Bot.
+## Adding An Action
 
-## Adding A New Action
+Right now our bot is configured to send something anytime it receives a `received_message` event. We're going to change this so that we use the `hears` message to process the message itself instead.
+
+
 
 We're going to extend our router to trigger a new `stats` action anytime the user sends the Bot the phrase `/stats`.
 
