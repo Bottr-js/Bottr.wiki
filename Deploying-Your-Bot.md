@@ -79,7 +79,7 @@ Pozi use Hubot's Adapters for powering the clients it uses to integrate with the
 npm install --save hubot-messenger-bot
 ```
 
-Now to use this new adapter we need to pass in the client we wish to use when spawning our bot:
+Now to use this new adapter we need to pass in as the client we wish to use when spawning our bot:
 ```
 bot.spawn({
   client: 'messenger-bot'
