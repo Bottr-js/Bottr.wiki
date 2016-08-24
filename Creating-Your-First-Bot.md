@@ -19,7 +19,9 @@ Now if we run `node .` we should be shown a prompt in the command line where we 
 
 ## Hello World
 
-In order to get our bot to respond to our messages we need to define an action it can perform. In this example we will get it to reply with 'Hello World' for each message the user sends.
+In order to get our bot to respond to our messages we need to describe what it should do. In this example we will get it to reply with 'Hello World' for each message the user sends.
+
+On the first line we listen out for a `message_received` event triggered when we receive a message and then on the second line we tell the bot to reply.
 
 ```
 bot.on('message_received', function(bot) {
