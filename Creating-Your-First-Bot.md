@@ -42,12 +42,6 @@ bot.on('message_received', function(bot) {
 bot.spawn();
 ```
 
-If you now run `node .` you should get a REPL prompt which when you type in a message and hit enter, the bot should repeat it.
-
-<p align="center">
-<img alt="BotKit" src="https://raw.githubusercontent.com/jcampbell05/BotKit.js/master/assets/repl.png" height="200" />
-</p>
-
-To see our list of built in Routers, read our [documentation](Home#routers).
+If you now run `node .` and send the bot a message it should reply with "Hello World".
 
 Next: [Deploying Your Bot](Deploying-Your-Bot)
