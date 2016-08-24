@@ -43,31 +43,57 @@ Right now our bot prints "undefined" because we don't yet store anything in that
 
 ### Middleware
 
-Middleware is a function that is called before any action is triggered in the Bot, it also allows us to return a new context like an action would.
+Middleware is a function that is called before any action is triggered in the Bot, it also allows us to add additional information to the incoming message (such as natural language classification) or the context (such as user data).
 
 This behaviour is a great fit for our `stats` functionality, so lets look at how we would use middleware to finish implementing our `stats` action.
 
+Pozi currently supports middleware insertion in three places:
+
+- When receiving a message, before triggering any events
+- When sending a message, before the message is sent to the API
+- When hearing a message
+
+We're going to declare a simple piece of middleware which calculates the new statistics upon receiving a message. It doesn't matter where we place this as it will always execute before any of our other listeners.
+
 ```
-bot.use(function(action, request){
-  var defaults = {
-    messageCount: 0,
-    wordCount: 0
-  }
+bot.middleware.receive.use(function(bot, utterance, context, next) {
 
-  var context = Object.assign({}, defaults, request.context)
+    // Default values for if this is the first time
+    // communicating with the bot
+    var defaults = {
+      messageCount: 0,
+      wordCount: 0
+    }
 
-  var messageCount = context.messageCount + 1;
-  var wordCount = context.wordCount + request.message.split(" ").length;
+    // Merge current context with the defaults.
+    context.user = Object.assign(defaults, context.user)
+    var text = utterance.text
 
-  return Object.assign({}, context, {
-    messageCount: messageCount,
-    wordCount: wordCount
-  })
-})
-...
+    // Increment the message count and
+    // calculate the new number of words the user has sent
+    //
+    var messageCount = context.user.messageCount + 1;
+    var words = text.split(" ");
+    var wordCount = context.user.wordCount + words.length;
+
+    // Merge the new statistics into the context
+    // and return it back to the bot
+    context.user = Object.assign(context.user, {
+      messageCount: messageCount,
+      wordCount: wordCount
+    })
+
+    next();
+});
 ```
 
 The snippet above is pretty long so lets start breaking it down:
+
+```
+bot.middleware.receive.use(
+```
+
+This tells the bot to use the function we pass it as middleware when we receive a message.
 
 ```
 var defaults = {
@@ -76,49 +102,55 @@ var defaults = {
 }
 ```
 
-On the first line we declare some default properties to use when the Context doesn't contain them. We declare a default value of 0 for the number of messages and words for a conversation with a user.
+On the first line of our middleware we declare some default properties to use when the Context doesn't contain them. We declare a default value of 0 for the number of messages and words for a conversation with a user.
 
 ```
-var context = Object.assign({}, defaults, request.context)
+context.user = Object.assign({}, defaults, request.user.context)
 ```
 
-Next we merge our defaults with the current context for the user, so we either get our default values we set above or the last values that were stored in the context.
+Next we merge our defaults with the current context for the user, so we either get our default values we set above or the last values that were stored in the context. We make sure that these defaults are stored into the context.
 
 ```
-var messageCount = context.messageCount + 1;
-var wordCount = context.wordCount + request.message.split(" ").length;
+var messageCount = context.user.messageCount + 1;
+var words = text.split(" ");
+var wordCount = context.user.wordCount + words.length;
 ```
 
-We calculate the new number of messages and words the user sent.
+We calculate the new total number of messages and words the user sent.
 
 ```
-return Object.assign({}, request.context, {
-  messageCount: messageCount,
-  wordCount: wordCount
+context.user = Object.assign(context.user, {
+   messageCount: messageCount,
+   wordCount: wordCount
 })
 ```
 
-Finally we return merge the new values for the context so that they are stored for the next action that is ran. This allows us to keep a rolling counter of the messages and words a user has sent.
+We store the new statistics into the context so they can be accessed when the bot sends them to the user.
+
+```
+next();
+``` 
+
+Finally we call the `next` callback to let the bot know the middleware has finished processing and it can carry on processing the message.
 
 Now the `stats` action should now have these values in the context and should stop printing "undefined".
 
-### Adding A Context Store
+### Configuring A Store
 
-Right now though if you ran your Bot it would keep reporting that you had only sent 1 message which is obviously wrong. This is because right now our Contexts are transient, the Bot creates a fresh one for each message you send and the changes our actions and middleware make are discarded once the Bot has finished.
+Right now though if you ran your Bot whenever your server is restarted it would report that you had only sent 1 message which is obviously wrong. This is because right now our Contexts are in memory, when the server is restarted the Bot loses all of the information for the user.
 
-In order to persist the Context the Bot needs a way of storing and retrieving it. To enable this we just need to pass an additional value to our configuration. 
+In order to persist the Context the Bot needs a way of storing and retrieving it. To enable this we just need to pass an additional setting when we configure out bot to tell it use the JSON store.
 
-We will instantiate a `MemoryContextStore`, like it's name suggests it will store the context for each user directly in an object in memory.
+Here we write out the context to a folder structure in our project called `data`, inside it will have json files for the contexts for all of the users, channels and teams
 
 ```
-var config = {
-  contextStore: new BotKit.MemoryContextStore(),
-  ...
-}
+var bot = new Pozi.Bot({
+   json_file_store: './data'
+});
 ```
 
 ## Testing It Out
 
 Now if you send `/stats` to the bot it should tell you how many messages and words you have sent it.
 
-We don't recommend using `MemoryContextStore` for production if you can. To see other options for Context Stores, you can see a list of all of our implementations in our [documentation](Home#context-stores).
+We don't recommend using the JSON store for production since some enviroments won't allow this. We support any of BotKit's storage options for the context, we recommend the [Redis Storage](https://github.com/howdyai/botkit-storage-redis) module.
