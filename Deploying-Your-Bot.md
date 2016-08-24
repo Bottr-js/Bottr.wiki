@@ -1,16 +1,16 @@
 This guide assumes you have read the ["Creating Your First Bot" Guide](Creating-Your-First-Bot).
 
-So we have a Bot that we can talk to and it can respond to us via the command line but this isn't really helpful for the real-world. Right now the user can only use this if they install it.
+So we have a Bot that we can talk to and it can respond to us via the command line but this isn't really helpful for the real-world. Right now the user can only use this if this was installed on their local machine.
 
 So lets fix this by connecting it up to a third-party service any user can use to communicate with the Bot without having to install anything. We will be updating the code for our Bot to support communication from Facebook Messenger and deploying this code on Heroku.
 
 ## Deploying to Heroku
 
-Before we can start connecting our Bot to Facebook we need to make sure it is avaliable online. The easiest way to do this is via Heroku who make it simple to deploy a BotKit.js Bot and provide a free tier.
+Before we can start connecting our Bot to Facebook we need to make sure it is avaliable online. The easiest way to do this is via Heroku who make it simple to deploy a Pozi Bot and provide a free tier.
 
 Visit https://www.heroku.com/, create an account and then create a new app. Once you have given your app a name you should be presented with a screen with instructions on how to upload your Bot.
 
-![](https://github.com/jcampbell05/BotKit.js/blob/master/assets/heroku.png)
+![](https://github.com/Pozi-js/Pozi/blob/master/assets/heroku.png)
 
 ### Install the Heroku Toolbelt
 
@@ -47,7 +47,7 @@ $ git commit -am "the humans are dead"
 $ git push heroku master
 ```
 
-Heroku will then take your Bot, detect that is a BotKit.js project and setup the environment. It will give you a URL from where your Bot will be accessible but we still have a little more work to do before we will see anything.
+Heroku will then take your Bot, detect that is a Pozi project and setup the environment. It will give you a URL from where your Bot will be accessible but we still have a little more work to do before we will see anything.
 
 ## Creating our Facebook Messenger Application
 
