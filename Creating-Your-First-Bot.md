@@ -6,89 +6,40 @@ All of the code for our bot will belong in the `index.js` this is the default en
 var Pozi = require('pozi');
 ```
 
-This will load the BotKit.js library into the global variable `BotKit`. Now we've done this we need to construct a Bot and tell it to start.
+This will load the Pozi library into the global variable `Pozi`. Now we've done this we need to construct a Bot and tell it to start.
 
 To do that we need to add these lines to the file:
 
 ```
-var config = {};
-var bot = new BotKit.Bot(config);
-bot.start();
+var bot = new Pozi.Bot();
+bot.spawn();
 ```
 
-Now if you tried to run `node .` you will be given an assertion error, this is because we are missing three key components the `Client`, the `Router` and a `Dispatcher`.
+Now if we run `node .` we should be shown a prompt in the command line where we can enter in messages, however nothing will happen just yet.
 
-All we need to do is update the configuration object we passed into the Bot to provide these.
+## Hello World
 
-## Client
-
-The client is the interface for the outside world, it handles receiving input from the user and sending feedback back from the bot.
-
-For this example we are going to use the built in command line client which provides a simple REPL interface for testing our bot. 
-
-To provide this client to the bot we just need to provide a `client` key with a newly constructed `CLIClient` object:
+In order to get our bot to respond to our messages we need to define an action it can perform. In this example we will get it to reply with 'Hello World' for each message the user sends.
 
 ```
-var config = {
-  client: new BotKit.CLIClient()
-};
+bot.on('message_received', function(bot) {
+  bot.reply('Hello World')
+})
 ```
-
-1 down, 2 to go
-
-## Router
-
-Out next step is to provide a router, this is a function which will take input received from a user and will inform the bot as to what it should do next.
-
-Since all our bot will be doing is repeating the user, we can implement a basic router ourselves. Here we have added a simple router function to our configuration.
-
-```
-var config = {
-  ...
-  router: function(bot, request, callback) {
-
-      var action = {
-        name: "send",
-        payload: {
-          text: request.message
-        }
-      }
-
-      var newContext = bot.dispatch(action, request)
-      callback(newContext)
-  }
-};
-```
-
-This router prepares for the built in "send" action to be triggered and passes the text that should be sent to the user via the payload.
-
-We tell the bot to dispatch this action and we trigger the callback to say we are finished routing. Ignore the references to the context for now as we will cover them in a future guide.
 
 ## Testing it out
 
 If you followed this guide correctly your `index.js` should now look like this:
 
 ```
-var BotKit = require('./lib/botkit');
+var Pozi = require('pozi');
+var bot = new Pozi.Bot();
 
-var config = {
-  client: new BotKit.CLIClient(),
-  router: function(bot, request, callback) {
+bot.on('message_received', function(bot) {
+  bot.reply('Hello World')
+})
 
-      var action = {
-        name: "text",
-        payload: {
-          text: request.message
-        }
-      }
-
-      var newContext = bot.dispatch(action, request)
-      callback(newContext)
-  }
-};
-
-var bot = new BotKit.Bot(config);
-bot.start();
+bot.spawn();
 ```
 
 If you now run `node .` you should get a REPL prompt which when you type in a message and hit enter, the bot should repeat it.
