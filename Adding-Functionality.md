@@ -4,66 +4,42 @@ We are going to be adding our first piece of real functionality to our bot. We w
 
 ## Adding An Action
 
-Right now our bot is configured to send something anytime it receives a `received_message` event. We're going to change this so that we use the `hears` message to process the message itself instead.
+Right now our bot is configured to send something anytime it receives a `received_message` event. We're going to change this so that we use the `hears` method to process the message itself instead.
 
+The `hears` method allows us to specify patterns and events for the bot to listen out for.
 
-
-We're going to extend our router to trigger a new `stats` action anytime the user sends the Bot the phrase `/stats`.
-
-All we need to do is do a simple tweak to the action type we pass through to the bot.
+We will define two listeners one that will listen out for when the user sends the phrase '/stats' and another which will listen out to any message the user sends.
 
 ```
-var config = {
-  ...
-  router: function(bot, request, callback) {
+bot.hears(['\/stats'], ['message_received'], function(bot, utterance, context) {
+ // Send the total number of messages to the
+ // user
+ bot.reply("Total Message Count: " + context.user.messageCount)
 
-      var action = {
-        name: (request.message.indexOf("/stats") === 0) ? "stats" : "send",
-        payload: {
-          message: request.message
-        }
-      }
+ // Send the total number of words to the
+ // user
+ bot.reply("Total Word Count: " + context.user.wordCount)
+});
 
-      var newContext = bot.dispatch(action, request)
-      callback(newContext)
-  },
+bot.hears([/.+/], ['message_received'], function(bot, utterance) {
+ // Repeat what the user sent us
+  bot.reply(utterance.text);
+});
 ```
 
-As you can see all we do is we check if the message beings with the phrase `/stats` and if so we use the `stats` action type but if not we continue to use the `send` action like before.
+The bot will trigger actions declared earlier first. For our bot we have declared the '/stats' action first since the second listener would just echo out '/stats' and prevent our statistics code from executing.
 
-Now we need to define our first custom action, like so:
+As you can see when the user sends "/stats", our bot will now print out the stats and when the user sends a norma message the Bot will repeat it.
 
-```
-...
-
-bot.action('stats', function(payload, request){
-
-  bot.send({
-    message: "Total Message Count: " + request.context.messageCount
-  }, request)
-
-  bot.send({
-    message: "Total Word Count: " + request.context.wordCount
-  }, request)
-
-  return request.context
-})
-...
-```
-
-As you can see when the "stats" action is invoked, our bot will now print out the stats. If you deploy your bot to Heroku and send `/stats` on Messenger you will see it but you may notice instead of a number we get "undefined".
+If you deploy your bot to Heroku you can test this out but you may notice in our statistics instead of a number we get "undefined".
 
 ## Keeping Track
 
 So now we need to make our bot keep track of the stats for our messages and to print them out. We are going to use the context for this.
 
-The context is an object full of the data used by your Router and Actions to make decisions about what should happen. BotKit.js automatically stores and retrieves the current context for each conversation of a user for you.
+The context is an object full of the data used by your Bot to make decisions about what it should do. Pozi automatically stores and retrieves the current context for each user, channel and team for you.
 
-Right now our bot prints "undefined" because we don't yet store anything in that context.
-
-When an action is triggered it is given this context and then given the opportunity to return a new context full of new data for any future actions with that user. 
-
-In our existing actions we've chosen to leave the context as is and just return it, instead to pull off calculating the stats we are going to use Middleware.
+Right now our bot prints "undefined" because we don't yet store anything in that context. To pull off calculating and storing the stats into the context we are going to use Middleware.
 
 ### Middleware
 
