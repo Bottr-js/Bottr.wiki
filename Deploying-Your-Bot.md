@@ -126,6 +126,4 @@ To test it out simply go back to your Facebook Page, Click the configure a butto
 
 This should open a new chat with our Bot (The status of the page should be Online), if we send a message the Bot will send us the same message back to us.
 
-If you want to connect to another service you can see a full list of the clients BotKit.js supports over in our [documentation](home#clients).
-
 Next: [Adding Functionality](Adding-Functionality)
