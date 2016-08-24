@@ -71,15 +71,19 @@ Once this is done you can then click the skip button at the top of the page whic
 
 ## Hooking up your Bot
 
-### Update the client
+### Updating the client
 
-Now we will update the configuration of our bot to use the `FacebookMessengerClient`.
+Pozi use Hubot's Adapters for powering the clients it uses to integrate with the outside world. To implement facebook for our bot we need to install a dependency on the `messenger-bot` adapter:
 
 ```
-var config = {
-  client: new BotKit.FacebookMessengerClient({}),
-  ...
-};
+npm install --save hubot-messenger-bot
+```
+
+Now to use this new adapter we need to pass in the client we wish to use when spawning our bot:
+```
+bot.spawn({
+  client: 'messenger-bot'
+});
 ```
 
 ### Get the Application Secret
