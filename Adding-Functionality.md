@@ -115,7 +115,7 @@ We calculate the new total number of messages and words the user sent.
 We store the new statistics into the context so they can be accessed when the bot sends them to the user.
 
 ```
-next();
+next()
 ``` 
 
 Finally we call the `next` callback to let the bot to carry on processing this message, the bot should then carry on and trigger one of our `hears` methods.
