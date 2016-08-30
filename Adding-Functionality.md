@@ -11,7 +11,8 @@ The `hears` method allows us to specify patterns and events for the bot to liste
 We will define two listeners one that will listen out for when the user sends the phrase '/stats' and another which will listen out to any message the user sends.
 
 ```
-bot.hears(['\/stats'], ['message_received'], function(bot, utterance, context) {
+
+bot.hears(/\/stats/, function(message, session) {
  // Send the total number of messages to the
  // user
  bot.reply("Total Message Count: " + context.user.messageCount)
@@ -21,9 +22,9 @@ bot.hears(['\/stats'], ['message_received'], function(bot, utterance, context) {
  bot.reply("Total Word Count: " + context.user.wordCount)
 });
 
-bot.hears([/.+/], ['message_received'], function(bot, utterance) {
- // Repeat what the user sent us
-  bot.reply(utterance.text);
+bot.hears([/.+/], function(message, session) {
+  // Repeat what the user sent us
+  session.send(message.text)
 });
 ```
 
