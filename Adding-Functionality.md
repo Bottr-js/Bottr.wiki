@@ -13,13 +13,16 @@ We will define two listeners one that will listen out for when the user sends th
 ```
 
 bot.hears(/\/stats/, function(message, session) {
+
+ var context = session.getUserContext()
+
  // Send the total number of messages to the
  // user
- bot.reply("Total Message Count: " + context.user.messageCount)
+ bot.reply("Total Message Count: " + context.messageCount)
 
  // Send the total number of words to the
  // user
- bot.reply("Total Word Count: " + context.user.wordCount)
+ bot.reply("Total Word Count: " + context.wordCount)
 });
 
 bot.hears([/.+/], function(message, session) {
@@ -32,19 +35,15 @@ The bot will trigger actions declared earlier first. For our bot we have declare
 
 As you can see when the user sends "/stats", our bot will now print out the stats and when the user sends a norma message the Bot will repeat it.
 
-If you deploy your bot to Heroku you can test this out but you may notice in our statistics instead of a number we get "undefined".
+The code above takes advantage of a storage component to allow our bot keep track of the stats for our messages and to print them out.
 
-## Keeping Track
+This storage component allows our bot to gain access to a context. The context is an object full of the data used by your Bot to make decisions about what it should do.
 
-So now we need to make our bot keep track of the stats for our messages and to print them out. We are going to use the context for this.
+Right now our bot triggers an error because we haven't setup a storage component for our bot.
 
-The context is an object full of the data used by your Bot to make decisions about what it should do. Pozi automatically stores and retrieves the current context for each user, channel and team for you.
+### Components
 
-Right now our bot prints "undefined" because we don't yet store anything in that context. To pull off calculating and storing the stats into the context we are going to use Middleware.
-
-### Middleware
-
-Middleware is a function that is called before any action is triggered in the Bot, it also allows us to add additional information to the incoming message (such as natural language classification) or the context (such as user data).
+Components is a function that is called before any action is triggered in the Bot, it also allows us to add additional information to the incoming message (such as natural language classification) or the context (such as user data).
 
 This behaviour is a great fit for our `stats` functionality, so lets look at how we would use middleware to finish implementing our `stats` action.
 
