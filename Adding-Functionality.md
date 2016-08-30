@@ -145,9 +145,7 @@ In order to persist the Context the Bot needs a way of storing and retrieving it
 Here we write out the context to a folder structure in our project called `data`, inside it will have json files for the contexts for all of the users, channels and teams
 
 ```
-var bot = new Pozi.Bot({
-   json_file_store: './data'
-});
+var bot = new Pozi.Bot();
 ```
 
 ## Testing It Out
