@@ -5,17 +5,15 @@ Install Node & NPM using Homebrew
 $ brew install node
 ```
 
+Install the Pozi command line tool
 
-Create a new project folder and initialise the folder structure 
 ```
-$ mkdir <YourBotName> && cd !$ && npm init
-```
-
-Add Pozi as a dependency 
-```
-$ npm install --save pozi
+npm install -g pozi-cli
 ```
 
-You should now be able to import BotKit into your project.
+Create a new project folder and initialise a new project
+```
+$ mkdir <YourBotName> && cd !$ && pozi-cli init
+```
 
 Next: [Creating Your First Bot](Creating-Your-First-Bot).
