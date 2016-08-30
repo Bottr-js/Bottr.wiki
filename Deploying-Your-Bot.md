@@ -73,20 +73,13 @@ Once this is done you can then click the skip button at the top of the page whic
 
 ### Updating the client
 
-Pozi use Hubot's Adapters for powering the clients it uses to integrate with the outside world. To implement facebook for our bot we need to install a dependency on the `messenger-bot` adapter:
+To implement Facebook for our bot we need to tell our bot to start using the Messenger client like so:
 
 ```
-npm install --save hubot-messenger-bot
+bot.use(new Pozi.FacebookMessengerClient())
 ```
 
-Now to use this new adapter we need to pass in as the client we wish to use when spawning our bot:
-```
-bot.spawn({
-  client: 'messenger-bot'
-});
-```
-
-The `messenger-bot` adapter reads the tokens from the environmental variables, so lets add these so we can start talking to our bot via facebook.
+The Messenger client reads the tokens from the environmental variables, so lets add these so we can start talking to our bot via Facebook.
 
 ### Add The Messenger Product
 
@@ -118,7 +111,7 @@ In the Webhooks section click "Setup Webhooks", for the callback URL you need to
 
 Check the `message_deliveries`, `messaging_optins`, `messaging_postbacks` and `messages` options. Before you click save you will need to deploy your Bot once more to Heroku so that it is updated with the new Client and Tokens.
 
-Visit the URL for your bot, if you see  "Cannot GET /" then it is working. Go back to Facebook and now click save; if all is working then your Webhooks will be created.
+Visit the URL for your bot, if you see a chat interface for your bot then it is working. Go back to Facebook and now click save; if all is working then your Webhooks will be created.
 
 ## Testing it out
 
