@@ -48,7 +48,7 @@ We are going to configure out Bot to use the Memory Storage component, this allo
 This code goes next to our code for the Facebook Messenger client:
 
 ```
-bot.use(new Pozi.MemoryStorage())
+bot.use(new Bottr.MemoryStorage())
 ``` 
 
 Now if we run our bot, we no longer have an error but it now sends us "undefined" where our statistics should be. This is because we haven't yet implemented the code to calculate them and store them in the context.
