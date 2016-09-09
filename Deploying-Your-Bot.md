@@ -6,11 +6,11 @@ So lets fix this by connecting it up to a third-party service any user can use t
 
 ## Deploying to Heroku
 
-Before we can start connecting our Bot to Facebook we need to make sure it is avaliable online. The easiest way to do this is via Heroku who make it simple to deploy a Pozi Bot and provide a free tier.
+Before we can start connecting our Bot to Facebook we need to make sure it is avaliable online. The easiest way to do this is via Heroku who make it simple to deploy a Bottr Bot and provide a free tier.
 
 Visit https://www.heroku.com/, create an account and then create a new app. Once you have given your app a name you should be presented with a screen with instructions on how to upload your Bot.
 
-![](https://github.com/Pozi-js/Pozi/blob/master/assets/heroku.png)
+![](https://github.com/Bottr-js/Bottr/blob/master/assets/heroku.png)
 
 ### Install the Heroku Toolbelt
 
@@ -47,7 +47,7 @@ $ git commit -am "the humans are dead"
 $ git push heroku master
 ```
 
-Heroku will then take your Bot, detect that is a Pozi project and setup the environment. It will give you a URL from where your Bot will be accessible but we still have a little more work to do before we will see anything.
+Heroku will then take your Bot, detect that is a Bottr project and setup the environment. It will give you a URL from where your Bot will be accessible but we still have a little more work to do before we will see anything.
 
 ## Creating our Facebook Messenger Application
 
@@ -76,7 +76,7 @@ Once this is done you can then click the skip button at the top of the page whic
 To implement Facebook for our bot we need to tell our bot to start using the Messenger client like so:
 
 ```
-bot.use(new Pozi.FacebookMessengerClient())
+bot.use(new Bottr.FacebookMessengerClient())
 ```
 
 The Messenger client reads the tokens from the environmental variables, so lets add these so we can start talking to our bot via Facebook.
