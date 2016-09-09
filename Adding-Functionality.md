@@ -123,5 +123,3 @@ Finally we call the `next` callback to let the bot to carry on processing this m
 ## Testing It Out
 
 Now if you send `/stats` to the bot it should tell you how many messages and words you have sent it.
-
-**Note:** We don't recommend using the Memory Store for production since this data could be lost if any of your servers spin-down.
