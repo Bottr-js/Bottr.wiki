@@ -7,7 +7,7 @@ Currently our code in our `index.js` looks something like this:
 ```
 var Bottr = require('pozi')
 
-var bot = new Pozi.Bot()
+var bot = new Bottr.Bot()
 bot.listen()
 ```
 
@@ -28,8 +28,8 @@ bot.on('message_received', function(message, session) {
 If you followed this guide correctly your `index.js` should now look like this:
 
 ```
-var Pozi = require('pozi');
-var bot = new Pozi.Bot();
+var Bottr = require('pozi');
+var bot = new Bottr.Bot();
 
 bot.on('message_received', function(message, session)) {
   session.reply('Hello World')
@@ -38,6 +38,6 @@ bot.on('message_received', function(message, session)) {
 bot.listen();
 ```
 
-If you now run `pozi-cli test` and send the bot a message it should reply with "Hello World".
+If you now run `bottr-cli test` and send the bot a message it should reply with "Hello World".
 
 Next: [Deploying Your Bot](Deploying-Your-Bot)
