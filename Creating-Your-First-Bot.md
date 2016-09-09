@@ -5,7 +5,7 @@ For this guide we will be building a simple bot that repeats what the user sends
 Currently our code in our `index.js` looks something like this:
 
 ```
-var Pozi = require('pozi')
+var Bottr = require('pozi')
 
 var bot = new Pozi.Bot()
 bot.listen()
