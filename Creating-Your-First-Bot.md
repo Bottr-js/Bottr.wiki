@@ -19,7 +19,7 @@ This code should go before the call to `listen`
 
 ```
 bot.on('message_received', function(message, session) {
-  session.reply('Hello World')
+  session.send('Hello World')
 })
 ```
 
@@ -32,7 +32,7 @@ var Bottr = require('pozi');
 var bot = new Bottr.Bot();
 
 bot.on('message_received', function(message, session)) {
-  session.reply('Hello World')
+  session.send('Hello World')
 })
 
 bot.listen();
