@@ -18,6 +18,6 @@ $ mkdir <YourBotName> && cd !$ && bottr-cli init
 
 Your project should have a `index.js` which declares a basic bot.
 
-If you run `bottr-cli test` and send it something the bot should reply with a response that indicates we haven't taught it to do anything yet.
+If you run `bottr-cli start`, open `localhost:3000` in your browser and send it something the bot should reply with a response that indicates we haven't taught it to do anything yet.
 
 Next: [Creating Your First Bot](Creating-Your-First-Bot).
