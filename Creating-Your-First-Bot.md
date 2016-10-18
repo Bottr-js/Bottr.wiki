@@ -5,7 +5,7 @@ For this guide we will be building a simple bot that repeats what the user sends
 Currently our code in our `index.js` looks something like this:
 
 ```
-var Bottr = require('pozi')
+var Bottr = require('bottr')
 
 var bot = new Bottr.Bot()
 bot.listen()
@@ -28,7 +28,7 @@ bot.on('message_received', function(message, session) {
 If you followed this guide correctly your `index.js` should now look like this:
 
 ```
-var Bottr = require('pozi');
+var Bottr = require('bottr');
 var bot = new Bottr.Bot();
 
 bot.on('message_received', function(message, session)) {
@@ -38,6 +38,6 @@ bot.on('message_received', function(message, session)) {
 bot.listen();
 ```
 
-If you now run `bottr-cli start`, open `localhost:3000` in your browser and send the bot a message it should reply with "Hello World".
+If you now run `bottr start`, open `localhost:3000` in your browser and send the bot a message it should reply with "Hello World".
 
 Next: [Deploying Your Bot](Deploying-Your-Bot)
