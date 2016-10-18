@@ -31,7 +31,7 @@ If you followed this guide correctly your `index.js` should now look like this:
 const Bottr = require('bottr');
 const bot = new Bottr.Bot();
 
-bot.on('message_received', function(message, session)) {
+bot.on('message_received', function(message, session) {
   session.send('Hello World')
 })
 
