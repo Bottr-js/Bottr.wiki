@@ -13,7 +13,7 @@ npm install -g bottr
 
 Create a new project folder and initialise a new project
 ```
-$ mkdir <YourBotName> && cd !$ && bottrinit
+$ mkdir <YourBotName> && cd <YourBotName> && bottr init
 ```
 
 Your project should have a `index.js` which declares a basic bot.
