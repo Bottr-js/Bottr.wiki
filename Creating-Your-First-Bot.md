@@ -5,9 +5,9 @@ For this guide we will be building a simple bot that repeats what the user sends
 Currently our code in our `index.js` looks something like this:
 
 ```
-var Bottr = require('bottr')
+const Bottr = require('bottr')
 
-var bot = new Bottr.Bot()
+const bot = new Bottr.Bot()
 bot.listen()
 ```
 
@@ -28,8 +28,8 @@ bot.on('message_received', function(message, session) {
 If you followed this guide correctly your `index.js` should now look like this:
 
 ```
-var Bottr = require('bottr');
-var bot = new Bottr.Bot();
+const Bottr = require('bottr');
+const bot = new Bottr.Bot();
 
 bot.on('message_received', function(message, session)) {
   session.send('Hello World')
